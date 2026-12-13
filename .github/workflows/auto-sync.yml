@@ -1,0 +1,64 @@
+# auto-sync — keep the copy current without a human remembering to (docs/porting.md).
+# Weekly (and on demand): if Go has a newer patch of the minor in UPSTREAM, open a PR with
+# the work already done and check.sh already run, so a crypto/tls security release can't be
+# missed. If crypto/tls changed, the PR re-imports it (sync.sh) and bumps go.mod's go line;
+# if not, the PR only records the version. Logic: tools/tlssync/auto/go-sync.sh.
+name: auto-sync
+
+on:
+  schedule:
+    - cron: "23 8 * * 1" # Mondays 08:23 UTC
+  workflow_dispatch:
+    inputs:
+      force_go_version:
+        description: "Pretend this is the newest Go patch (e.g. go1.27.6), for testing"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  go-sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: git identity for the sync commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: govulncheck (for check.sh)
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - name: detect + sync
+        id: sync
+        env:
+          FORCE_GO_VERSION: ${{ github.event.inputs.force_go_version }}
+          SUMMARY_FILE: ${{ github.workspace }}/tls-sync-summary.md
+          GOTOOLCHAIN: auto
+        run: |
+          ulimit -n 30000
+          tools/tlssync/auto/go-sync.sh
+      - name: open PR
+        if: steps.sync.outputs.status == 'tls-changed' || steps.sync.outputs.status == 'recorded-only'
+        env:
+          TARGET: ${{ steps.sync.outputs.target }}
+        run: |
+          set -euo pipefail
+          branch="auto/tls-sync-$TARGET"
+          git push -f origin "HEAD:refs/heads/$branch"
+          if [ -n "$(gh pr list --head "$branch" --base main --state open --json number --jq '.[].number')" ]; then
+            echo "a PR for $branch is already open: branch updated"
+            exit 0
+          fi
+          gh pr create --base main --head "$branch" --title "auto-sync: Go $TARGET crypto/tls" \
+            --body-file "${{ github.workspace }}/tls-sync-summary.md"

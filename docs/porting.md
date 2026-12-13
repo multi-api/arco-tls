@@ -70,4 +70,6 @@ with `-bogo-local-dir` pointing to a BoringSSL checkout, against this package.
 | `check` | push / PR to `main`; manual | `check.sh 5m` on linux amd64 + arm64 (Graviton): diff vs Go, build/vet, Go suite + ours with `-race`, fuzzing, govulncheck incl. the copy |
 | `security` | daily; manual | `vulncheck.sh` + `latest.sh`: red when vulndb lists a `crypto/tls` fix after `UPSTREAM` or when Go ships a newer patch of the same minor |
 
-`check` must be green before tagging.
+| `auto-sync` (`.github/workflows/auto-sync.yml`) | Mondays; manual (`force_go_version` to test) | `tools/tlssync/auto/go-sync.sh`: if Go has a newer patch of the `UPSTREAM` minor, re-imports it (steps 3-4 and 6 of the checklist: `sync.sh`, the `go` line, `check.sh`) and opens a PR with the diffstat and the check result; if `crypto/tls` did not change, a PR that only records the version. A newer Go minor is logged, not acted on |
+
+`check` must be green before tagging. The auto-sync PR leaves step 5 (read what changed) and tagging to a human.
