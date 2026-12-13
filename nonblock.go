@@ -509,3 +509,9 @@ func (c *Conn) HandshakeComplete() bool { return c.isHandshakeComplete.Load() }
 // measure what releasing idle buffers saves (it approximates running the
 // same adapter over the standard library's crypto/tls, which keeps them).
 var DisableBufferRelease bool
+
+// PrefersAESGCM reports whether this process prefers AES-GCM cipher suites
+// (the default on CPUs with AES instructions) or ChaCha20-Poly1305 (CPUs
+// without them, or ARCO_TLS_PREFER_CHACHA20=1 at startup; see docs/design.md,
+// "Cipher suite preference").
+func PrefersAESGCM() bool { return hasAESGCMHardwareSupport }

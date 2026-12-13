@@ -53,6 +53,9 @@ tc.ResetOrFreeBuffer()
 - `tls.HandshakesInFlight()` counts handshakes that are parked waiting for input (one goroutine each).
 - `tls.NonBlockingHandshakeTimeout` (10 s) bounds a handshake from its first byte.
 - `Config.GetCertificate` runs while the poller waits: keep it cache-only.
+- `ARCO_TLS_PREFER_CHACHA20=1` in the environment (read at startup) makes the server prefer ChaCha20-Poly1305:
+  ~1.8 KiB less memory per connection, ~0.5 µs more CPU per small record. Off by default. See
+  [docs/design.md](docs/design.md#cipher-suite-preference-arco_tls_prefer_chacha20).
 
 The full contract, limits and sharp edges are in [docs/design.md](docs/design.md).
 

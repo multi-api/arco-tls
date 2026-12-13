@@ -27,7 +27,7 @@ MOD=github.com/multi-api/arco-tls
 DST=$ROOT
 
 # Our own Go files at the root. Every other *.go there comes from Go.
-OWN_FILES=(nonblock.go nonblock_test.go arco_regress_test.go arco_fuzz_test.go arco_assumptions_test.go arco_review3_test.go arco_review4_test.go LICENSE UPSTREAM)
+OWN_FILES=(nonblock.go nonblock_test.go arco_chacha_test.go arco_regress_test.go arco_fuzz_test.go arco_assumptions_test.go arco_review3_test.go arco_review4_test.go LICENSE UPSTREAM)
 
 git -C "$GODIR" rev-parse -q --verify "refs/tags/$TAG" >/dev/null ||
 	git -C "$GODIR" fetch -q origin "refs/tags/$TAG:refs/tags/$TAG"

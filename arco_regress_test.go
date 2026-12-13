@@ -313,6 +313,9 @@ func TestAuditDefaults(t *testing.T) {
 		if runtime.GOARCH != "arm64" && runtime.GOARCH != "amd64" {
 			t.Skip("only checked on arm64/amd64")
 		}
+		if !PrefersAESGCM() {
+			t.Skip("ARCO_TLS_PREFER_CHACHA20=1: TestPreferChaCha20 covers this mode")
+		}
 		// Go's TestMain sets hasAESGCMHardwareSupport = false for its recorded
 		// transcripts, so check the detected values it is computed from.
 		if !hasGCMAsmARM64 && !hasGCMAsmAMD64 {

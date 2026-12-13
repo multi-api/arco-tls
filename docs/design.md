@@ -91,6 +91,28 @@ Consequences, stated plainly:
 - Everything that `crypto/tls` imports publicly (x509, ecdsa, rsa, ecdh, mlkem, aes, sha*) is the toolchain's, so
   fixes there arrive with a Go upgrade, as with any Go program.
 
+### Cipher suite preference (`ARCO_TLS_PREFER_CHACHA20`)
+
+Go prefers AES-GCM on CPUs with AES instructions and ChaCha20-Poly1305 elsewhere. It decides once, when the package
+is initialised, from the CPU feature bits it reads through `internal/cpu`, which here is our shim. Setting
+`ARCO_TLS_PREFER_CHACHA20=1` in the process environment makes the shim report "no AES instructions", so the server
+prefers ChaCha20-Poly1305 (TLS 1.3 and 1.2) exactly as Go does on such hardware. Clients that don't offer ChaCha20
+still get AES-GCM. Only the preference changes: `crypto/aes` keeps using the hardware. `PrefersAESGCM()` reports
+the mode. No Go file changes.
+
+Why: the AEAD state is most of a connection's TLS memory. Measured on arco-ws (5,000 idle `wss://` Pusher
+connections, darwin/arm64, `GOMAXPROCS=1`, 2026-12-12):
+
+| | AES-128-GCM (default) | ChaCha20-Poly1305 |
+|---|---|---|
+| AEAD state per connection (2 directions, heap profile) | 1,536 B (Go's `gcm.GCM` holds both AES key schedules + a 256 B GHASH table) | 64 B |
+| Live heap per connection, whole server | 5.08 KiB | 3.24 KiB (−36 %) |
+| RSS per connection | 10.6 KiB | 7.8 KiB (−26 %) |
+| Seal, 64 / 256 / 1,024 B record (linux/arm64, 1 CPU) | 103 / 94 / 211 ns | 295 / 596 / 1,472 ns |
+
+So it trades about 0.5 µs of CPU per small record for about 1.8 KiB per connection. Worth it when connections are
+many and mostly idle (memory-bound nodes); not when the node is CPU-bound on large or frequent writes.
+
 ## 3. Limits and sharp edges
 
 - **A slow `GetCertificate` blocks the poller**, as in llib: the poller waits for the handshake coroutine, at
