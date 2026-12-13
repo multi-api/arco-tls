@@ -6,7 +6,7 @@ package tls
 
 import (
 	"bytes"
-	"github.com/lesismal/nbio/crypto/tls/internal/testenv"
+	"github.com/multi-api/arco-tls/internal/testenv"
 	"os"
 	"path/filepath"
 	"testing"

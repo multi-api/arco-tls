@@ -10,15 +10,15 @@ import (
 	"crypto/cipher"
 	"crypto/des"
 	"crypto/hmac"
-	"github.com/lesismal/nbio/crypto/tls/internal/boring"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/aes/gcm"
+	"github.com/multi-api/arco-tls/internal/boring"
+	"github.com/multi-api/arco-tls/internal/fips140/aes/gcm"
 	"crypto/rc4"
 	"crypto/sha1"
 	"crypto/sha256"
 	_ "crypto/sha512" // for crypto.SHA384
 	"fmt"
 	"hash"
-	"github.com/lesismal/nbio/crypto/tls/internal/cpu"
+	"github.com/multi-api/arco-tls/internal/cpu"
 	"runtime"
 	_ "unsafe" // for linkname
 

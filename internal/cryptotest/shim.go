@@ -1,4 +1,4 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 //
 // Shim for tests: stands in for a Go-internal test helper package that code
 // outside GOROOT cannot import. Same package name and API as Go's.

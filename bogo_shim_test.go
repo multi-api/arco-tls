@@ -6,7 +6,7 @@ package tls
 
 import (
 	"bytes"
-	"github.com/lesismal/nbio/crypto/tls/internal/cryptotest"
+	"github.com/multi-api/arco-tls/internal/cryptotest"
 	"crypto/x509"
 	"encoding/base64"
 	"encoding/json"
@@ -15,8 +15,8 @@ import (
 	"flag"
 	"fmt"
 	"html/template"
-	"github.com/lesismal/nbio/crypto/tls/internal/byteorder"
-	"github.com/lesismal/nbio/crypto/tls/internal/testenv"
+	"github.com/multi-api/arco-tls/internal/byteorder"
+	"github.com/multi-api/arco-tls/internal/testenv"
 	"io"
 	"log"
 	"net"

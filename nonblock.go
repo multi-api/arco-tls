@@ -1,7 +1,7 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 
 // This file is not part of Go's crypto/tls. It adds the non-blocking API that
-// nbio uses (the same names as github.com/lesismal/llib/std/crypto/tls) on top
+// event-loop servers use (the same names as github.com/lesismal/llib/std/crypto/tls) on top
 // of the unmodified Go code in this package. See docs/design.md.
 //
 // How it works, in short:

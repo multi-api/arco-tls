@@ -1,10 +1,10 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 
 // Adversarial review 3 of nonblock.go and its shims (docs/risks.md §11).
 // Each finding test failed before its fix and is kept as a regression test;
 // the TestReview3Sound* tests are evidence for what the review found sound.
 //
-//	go test -race -count=1 -run TestReview3 ./crypto/tls/
+//	go test -race -count=1 -run TestReview3 ./
 
 package tls
 

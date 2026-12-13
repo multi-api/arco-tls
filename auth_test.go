@@ -7,10 +7,10 @@ package tls
 import (
 	"crypto"
 	"crypto/fips140"
-	"github.com/lesismal/nbio/crypto/tls/internal/cryptotest"
+	"github.com/multi-api/arco-tls/internal/cryptotest"
 	"crypto/mldsa"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140tls"
-	"github.com/lesismal/nbio/crypto/tls/internal/testenv"
+	"github.com/multi-api/arco-tls/internal/fips140tls"
+	"github.com/multi-api/arco-tls/internal/testenv"
 	"strconv"
 	"testing"
 )

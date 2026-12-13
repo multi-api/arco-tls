@@ -1,4 +1,4 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 
 // Regression tests for the findings of the llib TLS audit
 // (arco-ws docs/tls-audit.md), run against the non-blocking mode.

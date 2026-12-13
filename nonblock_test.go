@@ -1,4 +1,4 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 
 package tls
 

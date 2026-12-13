@@ -1,4 +1,4 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 //
 // Shim: stands in for a Go-internal package that code outside GOROOT cannot
 // import. It keeps the package name and the exported API that crypto/tls uses,

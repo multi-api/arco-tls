@@ -6,7 +6,7 @@ package tls
 
 import (
 	"bytes"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/tls13"
+	"github.com/multi-api/arco-tls/internal/fips140/tls13"
 	"crypto/sha256"
 	"encoding/hex"
 	"strings"

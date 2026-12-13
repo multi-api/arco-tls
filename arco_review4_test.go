@@ -1,4 +1,4 @@
-// Copyright 2026 The arco-nbio Authors.
+// Copyright 2026 The arco-tls Authors.
 
 // Review 4 regression tests (docs/risks.md §14).
 

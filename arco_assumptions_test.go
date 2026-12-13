@@ -1,4 +1,4 @@
-// Copyright 2026 The arco-nbio Authors. BSD-style license (same as Go).
+// Copyright 2026 The arco-tls Authors. BSD-style license (same as Go).
 
 // Canaries for the assumptions nonblock.go makes about Go's crypto/tls
 // internals (docs/design.md §3). If a Go release breaks one, these fail with a

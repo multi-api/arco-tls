@@ -10,7 +10,7 @@ import (
 	"crypto/ecdsa"
 	"crypto/ed25519"
 	"crypto/elliptic"
-	"github.com/lesismal/nbio/crypto/tls/internal/boring"
+	"github.com/multi-api/arco-tls/internal/boring"
 	"crypto/mldsa"
 	"crypto/rsa"
 	"crypto/x509"

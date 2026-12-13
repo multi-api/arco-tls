@@ -12,7 +12,7 @@ import (
 	"crypto/mldsa"
 	"crypto/rsa"
 	"crypto/subtle"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140tls"
+	"github.com/multi-api/arco-tls/internal/fips140tls"
 	"crypto/x509"
 	"errors"
 	"fmt"

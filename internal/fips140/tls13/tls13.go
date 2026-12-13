@@ -7,8 +7,8 @@
 package tls13
 
 import (
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/hkdf"
-	"github.com/lesismal/nbio/crypto/tls/internal/byteorder"
+	"github.com/multi-api/arco-tls/internal/fips140/hkdf"
+	"github.com/multi-api/arco-tls/internal/byteorder"
 	"hash"
 )
 

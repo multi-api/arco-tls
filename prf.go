@@ -7,7 +7,7 @@ package tls
 import (
 	"crypto"
 	"crypto/hmac"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/tls12"
+	"github.com/multi-api/arco-tls/internal/fips140/tls12"
 	"crypto/md5"
 	"crypto/sha1"
 	"crypto/sha256"

@@ -5,10 +5,10 @@
 package tls12
 
 import (
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/hmac"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/sha256"
-	"github.com/lesismal/nbio/crypto/tls/internal/fips140/sha512"
+	"github.com/multi-api/arco-tls/internal/fips140"
+	"github.com/multi-api/arco-tls/internal/fips140/hmac"
+	"github.com/multi-api/arco-tls/internal/fips140/sha256"
+	"github.com/multi-api/arco-tls/internal/fips140/sha512"
 	"hash"
 )
 

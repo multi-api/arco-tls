@@ -5,7 +5,7 @@
 package tls
 
 import (
-	"github.com/lesismal/nbio/crypto/tls/internal/godebug"
+	"github.com/multi-api/arco-tls/internal/godebug"
 	"slices"
 	_ "unsafe" // for linkname
 )
